@@ -43,3 +43,9 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Plain signing material (only the encrypted secrets.enc.yaml and keys-ci-age.txt.gpg are committed)
+ci-age.txt
+keys-ci-age.txt
+*.jks
+key.properties
