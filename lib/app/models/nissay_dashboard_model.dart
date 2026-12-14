@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'nissay_dashboard_model.freezed.dart';
+part 'nissay_dashboard_model.g.dart';
 
 @freezed
 abstract class NissayDashboard with _$NissayDashboard {
@@ -30,6 +31,8 @@ abstract class NissayDashboard with _$NissayDashboard {
     // 資産推移
     required List<NissayDashboardHistoryEntry> historyEntries,
   }) = _NissayDashboard;
+
+  factory NissayDashboard.fromJson(Map<String, dynamic> json) => _$NissayDashboardFromJson(json);
 
   factory NissayDashboard.mock() {
     return NissayDashboard(
@@ -135,6 +138,8 @@ abstract class NissayDashboardHolding with _$NissayDashboardHolding {
     // 次回掛金の運用割合
     required double? nextContributionRatio,
   }) = _NissayDashboardHolding;
+
+  factory NissayDashboardHolding.fromJson(Map<String, dynamic> json) => _$NissayDashboardHoldingFromJson(json);
 }
 
 @freezed
@@ -149,4 +154,7 @@ abstract class NissayDashboardHistoryEntry with _$NissayDashboardHistoryEntry {
     // 評価損益
     required int totalProfitLoss,
   }) = _NissayDashboardHistoryEntry;
+
+  factory NissayDashboardHistoryEntry.fromJson(Map<String, dynamic> json) =>
+      _$NissayDashboardHistoryEntryFromJson(json);
 }

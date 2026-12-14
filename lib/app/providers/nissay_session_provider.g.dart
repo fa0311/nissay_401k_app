@@ -78,7 +78,7 @@ final class NissaySessionProvider
   NissaySession create() => NissaySession();
 }
 
-String _$nissaySessionHash() => r'c98c70280ffc3d4beaccdbb2e536eb390df3304b';
+String _$nissaySessionHash() => r'05eef6cf4d4868e4caafe0f4883852c9b51ddc87';
 
 abstract class _$NissaySession extends $AsyncNotifier<AuthState?> {
   FutureOr<AuthState?> build();

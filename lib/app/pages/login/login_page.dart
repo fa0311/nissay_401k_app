@@ -9,6 +9,7 @@ import 'package:nissay_401k/app/ui/components/app_logo.dart';
 import 'package:nissay_401k/app/ui/components/app_release_notice.dart';
 import 'package:nissay_401k/app/ui/components/app_surface_card.dart';
 import 'package:nissay_401k/app/ui/layout/app_page_scaffold.dart';
+import 'package:nissay_401k/app/utils/error_message.dart';
 import 'package:nissay_401k/app/utils/scaffold_messenger.dart';
 
 class LoginPage extends HookConsumerWidget {
@@ -27,7 +28,7 @@ class LoginPage extends HookConsumerWidget {
           if (auth != null) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (context.mounted) {
-                ScaffoldMessenger.of(context).showMessage('セッションの確認に失敗しました: $error');
+                ScaffoldMessenger.of(context).showMessage('セッションの確認に失敗しました。${describeError(error)}');
               }
             });
           }
@@ -57,7 +58,7 @@ class LoginPage extends HookConsumerWidget {
                   return OnCompleted.keep;
                 } on Exception catch (error) {
                   if (context.mounted) {
-                    ScaffoldMessenger.of(context).showMessage('ログインに失敗しました: $error');
+                    ScaffoldMessenger.of(context).showMessage('ログインに失敗しました。${describeError(error)}');
                   }
                   return OnCompleted.release;
                 }

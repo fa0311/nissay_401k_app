@@ -11,6 +11,7 @@ part of 'nissay_dashboard_model.dart';
 
 // dart format off
 T _$identity<T>(T value) => value;
+
 /// @nodoc
 mixin _$NissayDashboard {
 
@@ -21,6 +22,8 @@ mixin _$NissayDashboard {
 @pragma('vm:prefer-inline')
 $NissayDashboardCopyWith<NissayDashboard> get copyWith => _$NissayDashboardCopyWithImpl<NissayDashboard>(this as NissayDashboard, _$identity);
 
+  /// Serializes this NissayDashboard to a JSON map.
+  Map<String, dynamic> toJson();
 
 
 @override
@@ -28,7 +31,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is NissayDashboard&&(identical(other.userName, userName) || other.userName == userName)&&(identical(other.planName, planName) || other.planName == planName)&&(identical(other.lastLogin, lastLogin) || other.lastLogin == lastLogin)&&(identical(other.totalAsset, totalAsset) || other.totalAsset == totalAsset)&&(identical(other.totalContribution, totalContribution) || other.totalContribution == totalContribution)&&(identical(other.totalProfitLoss, totalProfitLoss) || other.totalProfitLoss == totalProfitLoss)&&(identical(other.roi, roi) || other.roi == roi)&&(identical(other.date, date) || other.date == date)&&(identical(other.contributionAmount, contributionAmount) || other.contributionAmount == contributionAmount)&&(identical(other.contributionDate, contributionDate) || other.contributionDate == contributionDate)&&const DeepCollectionEquality().equals(other.holdings, holdings)&&const DeepCollectionEquality().equals(other.historyEntries, historyEntries));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode => Object.hash(runtimeType,userName,planName,lastLogin,totalAsset,totalContribution,totalProfitLoss,roi,date,contributionAmount,contributionDate,const DeepCollectionEquality().hash(holdings),const DeepCollectionEquality().hash(historyEntries));
 
@@ -214,11 +217,11 @@ return $default(_that.userName,_that.planName,_that.lastLogin,_that.totalAsset,_
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class _NissayDashboard implements NissayDashboard {
   const _NissayDashboard({required this.userName, required this.planName, required this.lastLogin, required this.totalAsset, required this.totalContribution, required this.totalProfitLoss, required this.roi, required this.date, required this.contributionAmount, required this.contributionDate, required final  List<NissayDashboardHolding> holdings, required final  List<NissayDashboardHistoryEntry> historyEntries}): _holdings = holdings,_historyEntries = historyEntries;
-  
+  factory _NissayDashboard.fromJson(Map<String, dynamic> json) => _$NissayDashboardFromJson(json);
 
 @override final  String userName;
 @override final  String planName;
@@ -251,14 +254,17 @@ class _NissayDashboard implements NissayDashboard {
 @pragma('vm:prefer-inline')
 _$NissayDashboardCopyWith<_NissayDashboard> get copyWith => __$NissayDashboardCopyWithImpl<_NissayDashboard>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$NissayDashboardToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is _NissayDashboard&&(identical(other.userName, userName) || other.userName == userName)&&(identical(other.planName, planName) || other.planName == planName)&&(identical(other.lastLogin, lastLogin) || other.lastLogin == lastLogin)&&(identical(other.totalAsset, totalAsset) || other.totalAsset == totalAsset)&&(identical(other.totalContribution, totalContribution) || other.totalContribution == totalContribution)&&(identical(other.totalProfitLoss, totalProfitLoss) || other.totalProfitLoss == totalProfitLoss)&&(identical(other.roi, roi) || other.roi == roi)&&(identical(other.date, date) || other.date == date)&&(identical(other.contributionAmount, contributionAmount) || other.contributionAmount == contributionAmount)&&(identical(other.contributionDate, contributionDate) || other.contributionDate == contributionDate)&&const DeepCollectionEquality().equals(other._holdings, _holdings)&&const DeepCollectionEquality().equals(other._historyEntries, _historyEntries));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode => Object.hash(runtimeType,userName,planName,lastLogin,totalAsset,totalContribution,totalProfitLoss,roi,date,contributionAmount,contributionDate,const DeepCollectionEquality().hash(_holdings),const DeepCollectionEquality().hash(_historyEntries));
 
@@ -313,6 +319,7 @@ as List<NissayDashboardHistoryEntry>,
 
 }
 
+
 /// @nodoc
 mixin _$NissayDashboardHolding {
 
@@ -323,6 +330,8 @@ mixin _$NissayDashboardHolding {
 @pragma('vm:prefer-inline')
 $NissayDashboardHoldingCopyWith<NissayDashboardHolding> get copyWith => _$NissayDashboardHoldingCopyWithImpl<NissayDashboardHolding>(this as NissayDashboardHolding, _$identity);
 
+  /// Serializes this NissayDashboardHolding to a JSON map.
+  Map<String, dynamic> toJson();
 
 
 @override
@@ -330,7 +339,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is NissayDashboardHolding&&(identical(other.operationType, operationType) || other.operationType == operationType)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.totalAsset, totalAsset) || other.totalAsset == totalAsset)&&(identical(other.profitLoss, profitLoss) || other.profitLoss == profitLoss)&&(identical(other.assetRatio, assetRatio) || other.assetRatio == assetRatio)&&(identical(other.nextContributionRatio, nextContributionRatio) || other.nextContributionRatio == nextContributionRatio));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode => Object.hash(runtimeType,operationType,productName,totalAsset,profitLoss,assetRatio,nextContributionRatio);
 
@@ -510,11 +519,11 @@ return $default(_that.operationType,_that.productName,_that.totalAsset,_that.pro
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class _NissayDashboardHolding implements NissayDashboardHolding {
   const _NissayDashboardHolding({required this.operationType, required this.productName, required this.totalAsset, required this.profitLoss, required this.assetRatio, required this.nextContributionRatio});
-  
+  factory _NissayDashboardHolding.fromJson(Map<String, dynamic> json) => _$NissayDashboardHoldingFromJson(json);
 
 @override final  String operationType;
 @override final  String productName;
@@ -529,14 +538,17 @@ class _NissayDashboardHolding implements NissayDashboardHolding {
 @pragma('vm:prefer-inline')
 _$NissayDashboardHoldingCopyWith<_NissayDashboardHolding> get copyWith => __$NissayDashboardHoldingCopyWithImpl<_NissayDashboardHolding>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$NissayDashboardHoldingToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is _NissayDashboardHolding&&(identical(other.operationType, operationType) || other.operationType == operationType)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.totalAsset, totalAsset) || other.totalAsset == totalAsset)&&(identical(other.profitLoss, profitLoss) || other.profitLoss == profitLoss)&&(identical(other.assetRatio, assetRatio) || other.assetRatio == assetRatio)&&(identical(other.nextContributionRatio, nextContributionRatio) || other.nextContributionRatio == nextContributionRatio));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode => Object.hash(runtimeType,operationType,productName,totalAsset,profitLoss,assetRatio,nextContributionRatio);
 
@@ -585,6 +597,7 @@ as double?,
 
 }
 
+
 /// @nodoc
 mixin _$NissayDashboardHistoryEntry {
 
@@ -595,6 +608,8 @@ mixin _$NissayDashboardHistoryEntry {
 @pragma('vm:prefer-inline')
 $NissayDashboardHistoryEntryCopyWith<NissayDashboardHistoryEntry> get copyWith => _$NissayDashboardHistoryEntryCopyWithImpl<NissayDashboardHistoryEntry>(this as NissayDashboardHistoryEntry, _$identity);
 
+  /// Serializes this NissayDashboardHistoryEntry to a JSON map.
+  Map<String, dynamic> toJson();
 
 
 @override
@@ -602,7 +617,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is NissayDashboardHistoryEntry&&(identical(other.date, date) || other.date == date)&&(identical(other.totalAsset, totalAsset) || other.totalAsset == totalAsset)&&(identical(other.totalContribution, totalContribution) || other.totalContribution == totalContribution)&&(identical(other.totalProfitLoss, totalProfitLoss) || other.totalProfitLoss == totalProfitLoss));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode => Object.hash(runtimeType,date,totalAsset,totalContribution,totalProfitLoss);
 
@@ -780,11 +795,11 @@ return $default(_that.date,_that.totalAsset,_that.totalContribution,_that.totalP
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class _NissayDashboardHistoryEntry implements NissayDashboardHistoryEntry {
   const _NissayDashboardHistoryEntry({required this.date, required this.totalAsset, required this.totalContribution, required this.totalProfitLoss});
-  
+  factory _NissayDashboardHistoryEntry.fromJson(Map<String, dynamic> json) => _$NissayDashboardHistoryEntryFromJson(json);
 
 @override final  DateTime date;
 @override final  int totalAsset;
@@ -797,14 +812,17 @@ class _NissayDashboardHistoryEntry implements NissayDashboardHistoryEntry {
 @pragma('vm:prefer-inline')
 _$NissayDashboardHistoryEntryCopyWith<_NissayDashboardHistoryEntry> get copyWith => __$NissayDashboardHistoryEntryCopyWithImpl<_NissayDashboardHistoryEntry>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$NissayDashboardHistoryEntryToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is _NissayDashboardHistoryEntry&&(identical(other.date, date) || other.date == date)&&(identical(other.totalAsset, totalAsset) || other.totalAsset == totalAsset)&&(identical(other.totalContribution, totalContribution) || other.totalContribution == totalContribution)&&(identical(other.totalProfitLoss, totalProfitLoss) || other.totalProfitLoss == totalProfitLoss));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode => Object.hash(runtimeType,date,totalAsset,totalContribution,totalProfitLoss);
 

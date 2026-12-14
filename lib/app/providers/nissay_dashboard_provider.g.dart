@@ -46,4 +46,4 @@ final class NissayDashboardProvider
   }
 }
 
-String _$nissayDashboardHash() => r'232f6d11953b2c73322a757d1eb5f72a9306017b';
+String _$nissayDashboardHash() => r'188186996b81717b414a108cd6ec7ddc06bad4ef';
