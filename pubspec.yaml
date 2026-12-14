@@ -1,7 +1,7 @@
 name: nissay_401k
 description: NISSAY 401k account management app built with Flutter.
 publish_to: none
-version: 0.0.5+5
+version: 0.0.6+6
 
 environment:
   sdk: ^3.12.2
@@ -15,6 +15,7 @@ dependencies:
   collection: ^1.19.1
   cookie_jar: ^4.0.8
   cupertino_icons: ^1.0.8
+  dio: ^5.11.1
   fl_chart: ^1.2.0
   flutter:
     sdk: flutter

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:nissay_401k/app/providers/auth.dart';
+import 'package:nissay_401k/app/providers/dashboard_cache_provider.dart';
 import 'package:nissay_401k/app/providers/logger.dart';
 import 'package:nissay_401k/app/providers/nissay_client_provider.dart';
 import 'package:nissay_401k/app/utils/async_value.dart';
@@ -79,6 +80,7 @@ class NissaySession extends _$NissaySession {
       final cookieJar = await ref.read(nissayCookieJarProvider.future);
       await cookieJar.deleteAll();
       await ref.read(authStorageProvider.notifier).clear();
+      await ref.read(dashboardCacheProvider.notifier).clear();
       ref.invalidate(nissayRepositoryProvider);
       return null;
     });

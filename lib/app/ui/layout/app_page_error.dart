@@ -7,6 +7,7 @@ import 'package:nissay_401k/app/providers/nissay_session_provider.dart';
 import 'package:nissay_401k/app/providers/package_info.dart';
 import 'package:nissay_401k/app/ui/components/app_surface_card.dart';
 import 'package:nissay_401k/app/ui/theme/app_palette.dart';
+import 'package:nissay_401k/app/utils/error_message.dart';
 import 'package:nissay_401k/app/utils/launch_url.dart';
 import 'package:nissay_401k/app/utils/package_info.dart';
 import 'package:nissay_401k/app/utils/scaffold_messenger.dart';
@@ -90,7 +91,7 @@ class AppPageError extends HookConsumerWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: SelectableText(
-                    error.toString(),
+                    describeError(error),
                     style: theme.textTheme.bodyLarge?.copyWith(
                       color: AppPalette.ink,
                       height: 1.55,
